@@ -14,8 +14,8 @@
   function start() { stop(); timer = setInterval(function () { show(current + 1); }, 5000); }
   function stop() { if (timer) clearInterval(timer); }
   dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); start(); }); });
-  var hero = document.querySelector('.hero');
-  if (hero) { hero.addEventListener('mouseenter', stop); hero.addEventListener('mouseleave', start); }
+  // Keeps cycling on its own (no pause on hover); restarts the timer when the tab becomes visible again.
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && slides.length) start(); });
   if (slides.length) { show(0); start(); }
 
   // ---------- Desktop Locations dropdown ----------
